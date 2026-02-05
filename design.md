@@ -224,6 +224,59 @@ sequenceDiagram
     F->>U: Show Result
 ```
 
+## System Flow Diagram
+
+```
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│    USER     │───▶│    TASK     │───▶│   GITHUB    │───▶│     AI      │───▶│   UNLOCK    │
+│   Login &   │    │ Assignment  │    │ Repository  │    │    Code     │    │ Next Task   │
+│  Dashboard  │    │   (AI Gen)  │    │ Submission  │    │ Validation  │    │             │
+└─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
+       │                                                          │                   │
+       │                                                          ▼                   │
+       │                                                  ┌─────────────┐            │
+       │                                                  │     AI      │            │
+       │                                                  │  Feedback   │            │
+       │                                                  │ (If Failed) │            │
+       │                                                  └─────────────┘            │
+       │                                                          │                   │
+       └──────────────────────────────────────────────────────────┘◀──────────────────┘
+                                    RETRY LOOP
+```
+
+### How CodeGate Works - Simple Explanation
+
+**Step 1: User Login & Dashboard**
+- Students create an account and see their learning dashboard
+- They can view available programming courses (roadmaps) and their current progress
+- All tasks are locked except the first one - no skipping ahead!
+
+**Step 2: Task Assignment (AI Generated)**
+- When a student clicks on an unlocked task, our AI creates a unique coding challenge
+- Each challenge includes clear instructions, requirements, and examples
+- Tasks are personalized and cover real programming concepts like loops, functions, or data structures
+
+**Step 3: GitHub Repository Submission**
+- Students must write actual code to solve the challenge
+- They push their solution to their own GitHub repository (like a code portfolio)
+- Then they submit the GitHub link to our platform for verification
+
+**Step 4: AI Code Validation**
+- Our AI analyzes the submitted code automatically
+- It checks if the code works correctly, follows good practices, and solves the problem
+- The AI also detects if code was copied from somewhere else
+
+**Step 5: Unlock Next Task**
+- **If code passes:** Student gets positive feedback and the next task unlocks
+- **If code fails:** Student receives specific feedback on what to improve and must retry
+- No progression without proving real coding skills!
+
+### Why This Approach Works
+- **No Fake Learning:** Students can't just watch videos or copy answers
+- **Real Skills:** Every student builds an actual GitHub portfolio of working code
+- **Personalized:** AI generates unique challenges and provides individual feedback
+- **Scalable:** Can handle thousands of students without human teachers
+
 ### System Components
 
 The system is organized into distinct functional components:
